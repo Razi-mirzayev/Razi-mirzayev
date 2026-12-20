@@ -1,23 +1,34 @@
 # Hi there, I'm Razi Mirzəyev 👋
-### Data Analyst & Business Intelligence Developer | SQL • Python • Power BI • Excel • Machine Learning
+### Analytics Engineer, Data & BI Developer | C# (ASP.NET Core) • Python • MySQL 8.0 • Power BI • Machine Learning
 
-I specialize in transforming large-scale, complex datasets into actionable business strategies through **Relational Database Engineering (MySQL)**, **Statistical Data Analysis (Python)**, **Business Intelligence (Power BI, DAX & Advanced Excel)**, **Audit Analytics**, and **Predictive Machine Learning (Scikit-Learn)**.
+I specialize in transforming large-scale, complex datasets into production-ready platforms and actionable business strategies through **Full-Stack Analytics Engineering (ASP.NET Core 10 & Python Starlette)**, **Relational Database Engineering (MySQL 8.0 & Parquet)**, **Statistical Data Analysis (Python)**, **Business Intelligence (Power BI, DAX & Advanced Excel)**, **Audit Analytics**, and **Predictive Machine Learning (Scikit-Learn & NetworkX)**.
 
 ---
 
 ## 🛠️ Technical Skills & Stack
 
-- **Databases & SQL:** MySQL 8.0, Relational Database Design (3NF & Star Schema), CTEs, Window Functions, Views, Stored Procedures, Query Optimization
-- **Programming & Data Analysis:** Python, Pandas, NumPy, PyArrow (Parquet Processing), SciPy (Parametric & Non-Parametric Hypothesis Testing, ANOVA, Kruskal-Wallis)
+- **Backend, APIs & Full-Stack Analytics:** C#, ASP.NET Core 10 (Minimal APIs, Dapper, Cookie/Bearer RBAC Auth, Rate Limiting), Python Starlette/Uvicorn, NetworkX, QuestPDF, ClosedXML, Vanilla JS SPA (WCAG 2.1, HiDPI Canvas/SVG)
+- **Databases & Data Engineering:** MySQL 8.0, SQLite, Apache Parquet (PyArrow), Relational Database Design (3NF & Star Schema), Least-Privilege Isolation, CTEs, Window Functions, Views, Query & Index Optimization
+- **Programming & Statistical Analysis:** Python, Pandas, NumPy, SciPy (Parametric & Non-Parametric Hypothesis Testing, ANOVA, Kruskal-Wallis), Java
 - **Data Visualization & BI:** Power BI Desktop, DAX Measures, Star Schema Data Modeling, Advanced Excel, Matplotlib, Seaborn
-- **Machine Learning:** Scikit-Learn, Feature Engineering, Anti-Leakage Validation (`GroupShuffleSplit` / `GroupKFold`), Ridge Regression, Random Forest, Gradient Boosting (GBDT), Hyperparameter Tuning, Permutation Importance
-- **Tools & Workflow:** Git, GitHub, Audit & Financial Data Analytics, Java
+- **Machine Learning:** Scikit-Learn (`HistGradientBoostingRegressor`, Random Forest, Ridge), Feature Engineering, Anti-Leakage Validation (`GroupShuffleSplit` / `GroupKFold` / Temporal Splits), Hyperparameter Tuning, Permutation Importance, Baseline Benchmarking
+- **Quality & Workflow:** xUnit, Pytest, Headless Browser E2E Testing, Git, GitHub, Audit & Financial Data Analytics
 
 ---
 
-## 🚀 Featured Data Analytics Portfolio Projects
+## 🚀 Featured Portfolio Projects
 
-### 1. ✈️ [Airfare Time Machine – US Domestic Flight Price Analytics & ML](https://github.com/Razi-mirzayev/Airfare-Time-Machine)
+### 1. 🛫 [AeroCommand – Enterprise Aviation Operations, BI, Graph Routing & AI Platform](https://github.com/Razi-mirzayev/aero-command-platform)
+> **Full-Stack ASP.NET Core 10, Python ML/NetworkX Microservice, MySQL 8.0 & Zero-Dependency Dark Cockpit SPA across 54.3M Bookings & 462K Flights**
+
+- **Full-Stack Architecture & Security Hardening:** Engineered a modular **ASP.NET Core 10** Minimal API (`Dapper`, `MySqlConnector`, 9 domain repositories) paired with a Python 3.14 **Starlette/Uvicorn** ML & Graph sidecar (`:8001`), featuring Cookie/Bearer **RBAC authentication** (5 role policies), rate limiting, CSP security headers, `FOR UPDATE` transactional booking concurrency with deadlock retry, and a hardened Read-Only SQL Explorer (`SqlGuard` + `START TRANSACTION READ ONLY` via least-privilege `aerocommand_ro`).
+- **Isolated MySQL 8.0 Warehouse & Data Lake:** Built an isolated 21-table `aerocommand_db` schema (`1,785,143` rows + `v_table_catalog` view + 6 Snappy Apache Parquet files) reconciling **54,304,619 bookings (`$13.63B` revenue)**, **462,553 flights**, **9,854 airports**, **36,095 passengers**, **5,583 aircraft**, **1,000 employees**, and **4.63M weather readings**, backed by 27 B-tree indexes and reproducible ETL/seed pipelines.
+- **Graph Optimization & Honest Anti-Leakage ML:** Implemented dominance-pruned state-space Dijkstra (**NetworkX**) for multi-hop routing (fewest hops, shortest km, booking-weighted lowest fare) and a `HistGradientBoostingRegressor` fare/load-factor pipeline with **SHA-256 artifact manifest verification**, temporal + `GroupKFold` splits, antimeridian longitude wrapping, and transparent `DummyRegressor` baseline disclosure on synthetic `airportdb` targets.
+- **8-Module Dark Cockpit SPA, Exports & 494+ Automated Tests:** Delivered a **WCAG 2.1** accessible, mobile-responsive HTML5/Canvas/SVG cockpit with HiDPI geodesic radar, interactive cabin seat maps, streaming **PDF Boarding Passes (`QuestPDF`)** and **5-sheet Excel workbooks (`ClosedXML`)**, verified by **314 xUnit C#**, **19 Python ML**, and **161 live headless-browser E2E tests** (`0` failures).
+
+---
+
+### 2. ✈️ [Airfare Time Machine – US Domestic Flight Price Analytics & ML](https://github.com/Razi-mirzayev/Airfare-Time-Machine)
 > **End-to-End Data Engineering, SQL, Python, Power BI & Machine Learning Project on 38,584,829 Flight Observations**
 
 - **Database Architecture (MySQL 8.0):** Engineered a 5-table normalized **3NF + Star Schema** database (`dim_airports`, `dim_routes`, `dim_airlines`, `fact_daily_fares`, `fact_flight_prices`) across **38.58M granular flight observations** and **1.68M daily route summaries** covering 16 US hub airports and 50 directional routes.
@@ -28,7 +39,7 @@ I specialize in transforming large-scale, complex datasets into actionable busin
 
 ---
 
-### 2. 🎮 [Steam Video Games Ecosystem – 3NF SQL, Statistical & Automated Excel BI Analytics](https://github.com/Razi-mirzayev/steam-sql-excel-analytics)
+### 3. 🎮 [Steam Video Games Ecosystem – 3NF SQL, Statistical & Automated Excel BI Analytics](https://github.com/Razi-mirzayev/steam-sql-excel-analytics)
 > **End-to-End 3NF Relational Database, SQL Window Analytics, SciPy Hypothesis Testing & OpenPyXL Automated BI across 22,608 Games**
 
 - **3NF Relational Database (`steam_games.db`):** Built a Python ETL pipeline normalizing **22,608 Steam games** and **21,221 Wikidata records** into a 6-table **Third Normal Form (3NF)** SQLite database (`games`, `genres` [49], `game_genres` [64,146], `categories` [144], `game_categories` [134,841], `game_metadata` [21,221]).
@@ -38,7 +49,7 @@ I specialize in transforming large-scale, complex datasets into actionable busin
 
 ---
 
-### 3. 🛡️ [Audit Analytics Toolkit (CAATs) – ISA-Aligned Financial Audit & Forensic ML](https://github.com/Razi-mirzayev/audit-analytics-toolkit)
+### 4. 🛡️ [Audit Analytics Toolkit (CAATs) – ISA-Aligned Financial Audit & Forensic ML](https://github.com/Razi-mirzayev/audit-analytics-toolkit)
 > **Automated Financial Statement Auditing (ISA 240 / 520 / 530), Forensic ML Risk Scoring & P2P Three-Way Match in Python & SQLite**
 
 - **ISA 240 Fraud Risk & Benford's Law:** Tested `1,223` General Ledger entries (`$4.89M` total value) via **Benford's Law First-Digit Analysis** ($\chi^2 = 17.623, p = 0.0242, \text{MAD} = 0.00883$), uncovering a **+1.80% excess spike in Leading Digit 9 (`6.38%` vs. `4.58%` expected)** driven by split-invoice structuring (`$9,700–$9,999`) below the `$10,000` approval limit.
@@ -52,5 +63,6 @@ I specialize in transforming large-scale, complex datasets into actionable busin
 
 1. **Data Integrity First:** Rigorous auditing of missing values, duplicate keys, and domain semantics before writing a single analytical query.
 2. **Statistical Rigor:** Backing visual trends with formal hypothesis tests ($p$-values and effect sizes) and context-aware outlier detection.
-3. **Strict Anti-Leakage ML:** Designing validation splits that mirror real-world production constraints (`GroupShuffleSplit` and out-of-fold encoding).
+3. **Strict Anti-Leakage ML:** Designing validation splits that mirror real-world production constraints (`GroupShuffleSplit`, `GroupKFold`, temporal splits, and out-of-fold encoding).
 4. **Business-Driven Storytelling:** Translating technical outputs into concrete financial and operational recommendations.
+5. **Production-Grade Engineering & Verification:** Backing analytics with least-privilege security, reproducible pipelines, and multi-layer automated tests.
